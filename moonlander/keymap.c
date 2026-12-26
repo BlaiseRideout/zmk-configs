@@ -19,12 +19,12 @@ enum layers { BASE, DVORAK, GAME, NUM, NAV, FUN, MOUSE, BOARD };
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // QWERTY with home row mods
     [BASE] = LAYOUT(
-        KC_GRV          , KC_1            , KC_2            , KC_3            , KC_4            , KC_5            , KC_VOLU         , KC_PGUP         , KC_6            , KC_7            , KC_8            , KC_9            , KC_0            , KC_EQL,
-        KC_ESC          , LALT_T(KC_Q)    , LGUI_T(KC_W)    , LCTL_T(KC_E)    , LSFT_T(KC_R)    , KC_T            , KC_VOLD         , KC_PGDN         , KC_Y            , RSFT_T(KC_U)    , RCTL_T(KC_I)    , RGUI_T(KC_O)    , LALT_T(KC_P)    , KC_LBRC,
+        KC_GRV          , KC_1            , KC_2            , KC_3            , KC_4            , KC_5            , XXXXXXX         , XXXXXXX         , KC_6            , KC_7            , KC_8            , KC_9            , KC_0            , KC_EQL,
+        KC_ESC          , LALT_T(KC_Q)    , LGUI_T(KC_W)    , LCTL_T(KC_E)    , LSFT_T(KC_R)    , KC_T            , XXXXXXX         , XXXXXXX         , KC_Y            , RSFT_T(KC_U)    , RCTL_T(KC_I)    , RGUI_T(KC_O)    , LALT_T(KC_P)    , KC_LBRC,
         CW_TOGG         , LGUI_T(KC_A)    , LALT_T(KC_S)    , LSFT_T(KC_D)    , LCTL_T(KC_F)    , KC_G            , XXXXXXX         , XXXXXXX         , KC_H            , RCTL_T(KC_J)    , RSFT_T(KC_K)    , LALT_T(KC_L)    , RGUI_T(KC_SCLN) , KC_QUOT,
         KC_LSFT         , KC_Z            , KC_X            , KC_C            , KC_V            , KC_B            , KC_N            , KC_M            , KC_COMM         , KC_DOT          , KC_SLSH         , KC_RSFT,
-        KC_LGUI         , KC_LALT         , XXXXXXX         , XXXXXXX         , XXXXXXX         , KC_MUTE         , KC_MPLY         , XXXXXXX         , XXXXXXX         , XXXXXXX         , KC_RALT         , KC_RGUI,
-        LT(BOARD,KC_TAB), LT(FUN,KC_ESC)  , LT(NUM,KC_BSPC) , LT(MOUSE,KC_SPC), LT(NAV,KC_ENT)  , LT(BOARD,KC_DEL)),
+        XXXXXXX         , XXXXXXX         , XXXXXXX         , LT(BOARD,KC_TAB), LT(FUN,KC_ESC)  , KC_MUTE         , KC_MPLY         , LT(NAV,KC_ENT)  , LT(BOARD,KC_DEL), XXXXXXX         , XXXXXXX         , XXXXXXX,
+        LT(NUM,KC_BSPC) , XXXXXXX         , XXXXXXX         , XXXXXXX         , XXXXXXX         , LT(MOUSE,KC_SPC)),
 
     // Dvorak
     [DVORAK] = LAYOUT(
@@ -42,7 +42,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LSFT       , KC_A          , KC_S          , KC_D          , KC_F          , KC_G          , _______       , _______       , KC_H          , KC_J          , KC_K          , KC_L          , KC_SCLN       , KC_QUOT,
         KC_LCTL       , KC_Z          , KC_X          , KC_C          , KC_V          , KC_B          , KC_N          , KC_M          , KC_COMM       , KC_DOT        , KC_SLSH       , KC_RSFT,
         _______       , _______       , _______       , _______       , _______       , _______       , _______       , _______       , _______       , _______       , _______       , _______,
-        _______       , _______       , KC_SPC        , LT(NUM,KC_SPC), _______       , _______),
+        KC_SPC        , _______       , _______       , _______       , _______       , LT(NUM,KC_SPC)),
 
     // num/sym
     [NUM] = LAYOUT(
@@ -75,7 +75,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [MOUSE] = LAYOUT(
         _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______,
         _______  , _______  , KC_BTN1  , KC_BTN3  , KC_BTN2  , _______  , _______  , _______  , KC_WH_U  , KC_BTN1  , KC_BTN3  , KC_BTN2  , _______  , _______,
-        _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______  , KC_WH_D  , KC_MS_L  , KC_MS_D  , KC_MS_U    , KC_MS_R  , _______,
+        _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______  , KC_WH_D  , KC_MS_L  , KC_MS_D  , KC_MS_U  , KC_MS_R  , _______,
         _______  , _______  , _______  , _______  , _______  , _______  , _______  , KC_WH_L  , KC_WH_R  , S(KC_INS), _______  , _______,
         _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______  , _______,
         _______  , _______  , _______  , _______  , _______  , _______),
@@ -86,8 +86,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         QK_BOOT   , TO(BASE)  , TO(DVORAK), TO(GAME)  , _______   , _______   , _______   , _______   , _______   , _______   , _______   , _______   , _______   , QK_BOOT,
         EE_CLR    , XXXXXXX   , XXXXXXX   , XXXXXXX   , XXXXXXX   , XXXXXXX   , _______   , _______   , XXXXXXX   , _______   , _______   , _______   , _______   , _______,
         _______   , _______   , _______   , _______   , _______   , _______   , _______   , _______   , _______   , _______   , _______   , _______,
-        _______   , _______   , _______   , _______   , _______   , _______   , _______   , _______   , _______   , _______   , _______   , _______,
-        _______   , TG(FUN)   , TG(NUM)   , TG(MOUSE) , TG(NAV)   , _______),
+        _______   , _______   , _______   , _______   , TG(FUN)   , _______   , _______   , TG(NAV)   , _______   , _______   , _______   , _______,
+        TG(NUM)   , _______   , _______   , _______   , _______   , TG(MOUSE)),
 };
 
 // Space pressed within this long of the previous key is always a tap
